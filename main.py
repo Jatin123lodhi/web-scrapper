@@ -1,12 +1,13 @@
 from bs4 import BeautifulSoup
+import requests
 
-with open('home.html', 'r') as html_file:
-    content = html_file.read()
-    
-    soup = BeautifulSoup(content,'lxml')
-    courses = soup.find_all('div', class_='card')
-    
-    for course in courses:
-        title = course.h1.text
-        price = course.a.text
-        print(f"{title} : {price}")
+url = "https://www.workatastartup.com/companies/fetch"
+response = requests.get(url)
+content = response.json()
+print(content)
+# soup = BeautifulSoup(content.text, "lxml")
+# job = soup.find_all('div', class_='bg-beige-lighter  mb-5 rounded pb-0')
+
+# print(job)
+
+  
